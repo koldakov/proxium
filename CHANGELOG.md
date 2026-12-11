@@ -7,6 +7,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-11
+
+Fresh dependencies with security fixes. Nothing to change on upgrade: pull the image and restart.
+
+### Security
+
+- React Router, DOMPurify and dnspython are updated to releases with security fixes. The React Router and DOMPurify
+  advisories are in features the admin UI doesn't use.
+- The Docker image is rebuilt on a newer Python base image.
+
 ## [0.4.0] - 2026-11-03
 
 One proxy, every CPU core: run it as several workers on the same ports, limits and quotas hold across all of them.
@@ -232,7 +242,8 @@ Your own proxy service in one `docker run`: accounts, policies, outgoing IPs and
 - Admin UI over HTTP or HTTPS with `ADMIN_TLS`: Let's Encrypt, own certificate files or an internal CA.
 - Optional superuser on first start with `SUPERUSER_CREATE`.
 
-[Unreleased]: https://github.com/koldakov/proxium/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/koldakov/proxium/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/koldakov/proxium/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/koldakov/proxium/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/koldakov/proxium/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/koldakov/proxium/compare/v0.1.1...v0.2.0
