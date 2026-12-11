@@ -36,16 +36,16 @@ runs on start as on every upgrade and takes a second.
 ### Docker image
 
 ```bash
-docker pull ikoldakov/proxium:0.4.0
+docker pull ikoldakov/proxium:0.4.1
 docker stop --time 40 proxium && docker rm proxium
-docker run -d --name proxium ... ikoldakov/proxium:0.4.0
+docker run -d --name proxium ... ikoldakov/proxium:0.4.1
 ```
 
 Use the same `-p`, `-v` and `-e` as before, add `-e PROXY_WORKERS=...` to use more CPU cores.
 
 ### Compose
 
-Set `stop_grace_period: 50s` for the proxy, pin the image to `ikoldakov/proxium:0.4.0` or keep `latest`, then:
+Set `stop_grace_period: 50s` for the proxy, pin the image to `ikoldakov/proxium:0.4.1` or keep `latest`, then:
 
 ```bash
 docker compose -f docker/compose.yaml pull
@@ -55,7 +55,7 @@ docker compose -f docker/compose.yaml up -d
 ### From source
 
 ```bash
-git fetch --tags && git checkout v0.4.0
+git fetch --tags && git checkout v0.4.1
 uv sync
 uv run --env-file .env proxium-manage migrate
 ```
